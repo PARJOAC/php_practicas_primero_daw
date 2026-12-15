@@ -1,19 +1,16 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 //controlador
 
-$barra=[
-     [
-       "TEXTO"=> "inicio",
-       "LINK" =>"/index.php",
-     ],
-       [ 
-       "TEXTO"=> "pruebas"   
-     ],  
+$barra = [
+	[
+		"TEXTO" => "inicio",
+		"LINK" => "/index.php",
+	],
+	[
+		"TEXTO" => "pruebas",
+	],
 ];
-
-
-
 
 //dibuja la plantilla de la vista
 inicioCabecera("APLICACION PRIMER TRIMESTRE");
@@ -29,7 +26,7 @@ function cabecera() {}
 //vista
 function cuerpo()
 {
-?>
+	?>
     <br><br>
     Elemento de pruebas
     <br><br>

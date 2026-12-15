@@ -1,9 +1,8 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
-define("NUME",25);
-const NUME1=56;
-        
-        
+include_once dirname(__FILE__) . "/../../cabecera.php";
+define("NUME", 25);
+const NUME1 = 56;
+
 //controlador
 
 //dibuja la plantilla de la vista
@@ -19,7 +18,6 @@ finCuerpo();
 function cabecera() {}
 //vista
 
-
 /**
  * funcion que me permite mostrar la vista
  *
@@ -27,183 +25,191 @@ function cabecera() {}
  */
 function cuerpo()
 {
-?>
+	?>
     <br><br>esto es html //esto es un comentario
-    <?php 
-        echo "klñfffdj";  // esto es un comentario
+    <?php
+    echo "klñfffdj"; // esto es un comentario
 
-        //
-        /*
+    //
+    /*
 
         */
 
-        /**
-         * 
-         */
-        
-        $cadena=date("d/m/Y H:i:s");
+    /**
+     *
+     */
 
-        /**
-         * variable que representa el dia de hoy
-         */
-        $hoy= new DateTime();
-        $cadena=$hoy->format('d/m/Y H:i:s');
+    $cadena = date("d/m/Y H:i:s");
 
-        //le sumo 2 dias,  15 horas, 30 minutos
-        $hoy->add(new DateInterval("P2DT15H30M"));
-        $cadena=$hoy->format('d/m/Y H:i:s');
+    /**
+     * variable que representa el dia de hoy
+     */
+    $hoy = new DateTime();
+    $cadena = $hoy->format("d/m/Y H:i:s");
 
-        $var1=25;
-        $cadena='esto es una cadena';
+    //le sumo 2 dias,  15 horas, 30 minutos
+    $hoy->add(new DateInterval("P2DT15H30M"));
+    $cadena = $hoy->format("d/m/Y H:i:s");
 
-        $var1+=0b1000;
-        echo $var1;
+    $var1 = 25;
+    $cadena = "esto es una cadena";
 
-        $una_cadena="hola";
-        $unaCadena="adios";
+    $var1 += 0b1000;
+    echo $var1;
 
-        $var1-=17;
+    $una_cadena = "hola";
+    $unaCadena = "adios";
 
-        echo "$var1";
+    $var1 -= 17;
 
-        $unaCadena=45;
-        echo $unaCadena;
-        if (isset($cadena2))
-             echo $cadena2;
+    echo "$var1";
 
-        $real=1234.56789012345678901;
-        echo "el numero real $real";
-        $real+=  0.432109876549;
+    $unaCadena = 45;
+    echo $unaCadena;
+    if (isset($cadena2)) {
+    	echo $cadena2;
+    }
 
-        $real=1234.5678901;
-        $real+=  0.4321099;
+    $real = 1234.56789012345678901;
+    echo "el numero real $real";
+    $real += 0.432109876549;
 
-        //$real=12 * "hola";
-        echo "el numero \$var1 es {$var1}<br>".PHP_EOL;
-        echo 'el numero es $var1<br>'.PHP_EOL;
+    $real = 1234.5678901;
+    $real += 0.4321099;
 
-        $real=null;
+    //$real=12 * "hola";
+    echo "el numero \$var1 es {$var1}<br>" . PHP_EOL;
+    echo 'el numero es $var1<br>' . PHP_EOL;
 
-        echo "el numero real $real";
+    $real = null;
 
-        $var=125;
-        $tipo= gettype($var);
-        $var=(string)$var;
-        $tipo= gettype($var);
-        settype($var,"double");
-        $tipo= gettype($var);
-        $var=intval($var);
-        $tipo= gettype($var);
+    echo "el numero real $real";
 
+    $var = 125;
+    $tipo = gettype($var);
+    $var = (string) $var;
+    $tipo = gettype($var);
+    settype($var, "double");
+    $tipo = gettype($var);
+    $var = intval($var);
+    $tipo = gettype($var);
 
-        $var ="0";
-        if ($var)
-            $cadena="var no vale false";
-        
-        $var ="0";
-        if ("0000")
-            $cadena="var no vale false";
+    $var = "0";
+    if ($var) {
+    	$cadena = "var no vale false";
+    }
 
-        $var ="";
-        if ($var)
-            $cadena="var no vale false";
-        
-        $var =0;
-        if ($var)
-            $cadena="var no vale false";
+    $var = "0";
+    if ("0000") {
+    	$cadena = "var no vale false";
+    }
 
-        $var =1;
-        if ($var)
-            $cadena="var no vale false";
+    $var = "";
+    if ($var) {
+    	$cadena = "var no vale false";
+    }
 
-        $var=1+true;
-        $var=1+1.5;
-        $var=1+(int)"1hola";
-        $var=1+(float)"1.5hola";
-        //$var=1+"hola";
-        //$var=1+[];
-        $aux=125;
-        $var="hola ".$aux;
-        $aux=true;
-        $var="hola ".$aux;
-        $aux=[];
-        $var="hola ".json_encode($aux);
-        $aux="adios";
-        $var="hola ".$aux;
+    $var = 0;
+    if ($var) {
+    	$cadena = "var no vale false";
+    }
 
-        //referencia
-        $var1=100;
-        $var2=$var1;
-        $var3=&$var1;
-        $var2=150;
-        $var3=200;
+    $var = 1;
+    if ($var) {
+    	$cadena = "var no vale false";
+    }
 
-        unset($var3);
+    $var = 1 + true;
+    $var = 1 + 1.5;
+    $var = 1 + (int) "1hola";
+    $var = 1 + (float) "1.5hola";
+    //$var=1+"hola";
+    //$var=1+[];
+    $aux = 125;
+    $var = "hola " . $aux;
+    $aux = true;
+    $var = "hola " . $aux;
+    $aux = [];
+    $var = "hola " . json_encode($aux);
+    $aux = "adios";
+    $var = "hola " . $aux;
 
-        $var1+=NUME;
+    //referencia
+    $var1 = 100;
+    $var2 = $var1;
+    $var3 = &$var1;
+    $var2 = 150;
+    $var3 = 200;
 
-        $var1+=NUME1;
+    unset($var3);
 
-        //operadores
-        $var=15/2;
+    $var1 += NUME;
 
-        if ("25"==25)
-            $var="iguales";
-        
-        if ("25hola"==25)
-            $var="iguales";
+    $var1 += NUME1;
 
-        if ("25"===25)
-            $var="iguales";
-        
-        if ("25"!=25)
-            $var="distintos";
-        if ("25"!==25)
-            $var="distintos";
+    //operadores
+    $var = 15 / 2;
 
-        $var=14>25;
-        $var=14<25;
-        $var=14<=>25;
+    if ("25" == 25) {
+    	$var = "iguales";
+    }
 
-        if (isset($var3))
-            $var=$var3;
-          elseif (isset($mivar))
-              $var=$mivar;
-            else 
-                $var=27;
+    if ("25hola" == 25) {
+    	$var = "iguales";
+    }
 
-        $var=$var3??$mivar??27;
+    if ("25" === 25) {
+    	$var = "iguales";
+    }
 
-        $var=0b11111;
-        $var=$var>>1;
-        $var=$var<<1;
-        
-        $var=0b1010 & 0b0101;
-        $var=0b1010 | 0b0101;
+    if ("25" != 25) {
+    	$var = "distintos";
+    }
+    if ("25" !== 25) {
+    	$var = "distintos";
+    }
 
+    $var = 14 > 25;
+    $var = 14 < 25;
+    $var = 14 <=> 25;
 
-        $var=7;
-        if ($var==1)
-              $cadena="uno";
-            elseif ($var==2)
-                    $cadena="dos";
-                else
-                      $cadena="otro";
-        
-        $var=1;
-        switch ($var)
-        {
-            case 1: $cadena="uno";
-                    break;
-            case 2: $cadena="dos";
-                    break;
-            default: $cadena="otro";
-        }
-                
-                 
-?>
+    if (isset($var3)) {
+    	$var = $var3;
+    } elseif (isset($mivar)) {
+    	$var = $mivar;
+    } else {
+    	$var = 27;
+    }
+
+    $var = $var3 ?? ($mivar ?? 27);
+
+    $var = 0b11111;
+    $var = $var >> 1;
+    $var = $var << 1;
+
+    $var = 0b1010 & 0b0101;
+    $var = 0b1010 | 0b0101;
+
+    $var = 7;
+    if ($var == 1) {
+    	$cadena = "uno";
+    } elseif ($var == 2) {
+    	$cadena = "dos";
+    } else {
+    	$cadena = "otro";
+    }
+
+    $var = 1;
+    switch ($var) {
+    	case 1:
+    		$cadena = "uno";
+    		break;
+    	case 2:
+    		$cadena = "dos";
+    		break;
+    	default:
+    		$cadena = "otro";
+    }?>
   
 <?php
 }
-
-

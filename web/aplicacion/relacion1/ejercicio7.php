@@ -1,8 +1,8 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 //controlador
 
-date_default_timezone_set('Europe/Madrid');
+date_default_timezone_set("Europe/Madrid");
 
 //dibuja la plantilla de la vista
 inicioCabecera("PASO PARAMETROS - EJERCICIO 7");
@@ -16,19 +16,17 @@ finCuerpo();
 //vista
 function cabecera()
 {
-?>
+	?>
     <!-- esto va en el head -->
 <?php
-
 }
 //vista
 function cuerpo()
 {
-?>
+	?>
     <br><br>
 
-<?php
-    /**
+<?php /**
      * 7.- Mostrar el funcionamiento de las fechas. Se harán todos los apartados usando la serie
      * de funciones para gestión de fecha. Se repetirán todos los ejercicios usando la clase DateTime.
      * - Mostrar la fecha actual en el formato “d/m/Y”
@@ -39,8 +37,7 @@ function cuerpo()
      * 
      * Se definirán las fechas y se visualizarán directamente en la vista. ( no se definirán en el controlador)
      */
-
-    ?>
+	?>
     <h1>CON DATE</h1>
     <?php
     // Mostrar la fecha actual en el formato “d/m/Y”
@@ -69,7 +66,6 @@ function cuerpo()
     echo "Fecha modificada larga: " . $fechaModLarga . "<br>";
     $horaMod = date("H:i:s", strtotime("-12 days -4 hours"));
     echo "Hora modificada: " . $horaMod . "<br>";
-
     ?>
     <h1>CON DATETIME</h1>
     <?php

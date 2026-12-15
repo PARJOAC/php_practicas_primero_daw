@@ -3,7 +3,7 @@
 //No mostrar ningún error
 error_reporting(0);
 
-date_default_timezone_set('Europe/Madrid');
+date_default_timezone_set("Europe/Madrid");
 
 define("RUTABASE", dirname(__FILE__));
 //define("MODO_TRABAJO","produccion"); //en "produccion o en desarrollo

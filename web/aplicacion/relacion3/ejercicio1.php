@@ -1,7 +1,7 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 //controlador
-include_once("./funciones/rel3Funciones.php");
+include_once "./funciones/rel3Funciones.php";
 /**
  * 1.- Función cuentaVeces(). A esta función se le pasan cuatro parámetros: un array, una cadena y dos
  * números. La función se encargará de añadir en el array el primer número a la posición asociativa
@@ -22,8 +22,7 @@ include_once("./funciones/rel3Funciones.php");
  */
 
 $contador = 0;
-$array = array();
-
+$array = [];
 
 //dibuja la plantilla de la vista
 inicioCabecera("FUNCIONES - EJERCICIO 1");
@@ -37,28 +36,21 @@ finCuerpo();
 //vista
 function cabecera()
 {
-?>
+	?>
     <!-- esto va en el head -->
 <?php
-
 }
 //vista
 function cuerpo()
 {
-    global $array, $contador;
-?>
+	global $array, $contador; ?>
     <br>
 
-<?php
-
-    for ($i = 0; $i < 20; $i++) {
-        $mensaje = "";
-        $mensaje = cuentaVeces($array, "{$i}daw", $i, $contador) ?
-            "Llamada $i exitosa. Contador: $contador <br>" :
-            "Error en la llamada $i <br>";
-        echo $mensaje;
-    }
+<?php for ($i = 0; $i < 20; $i++) {
+	$mensaje = "";
+	$mensaje = cuentaVeces($array, "{$i}daw", $i, $contador)
+		? "Llamada $i exitosa. Contador: $contador <br>"
+		: "Error en la llamada $i <br>";
+	echo $mensaje;
 }
-
-
-
+}

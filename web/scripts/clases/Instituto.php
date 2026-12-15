@@ -1,9 +1,6 @@
 <?php
 
-
-class instituto{
-
-    public string $saludo="hola";
-
-
+class instituto
+{
+	public string $saludo = "hola";
 }
