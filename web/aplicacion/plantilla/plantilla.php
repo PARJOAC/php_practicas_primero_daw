@@ -199,6 +199,7 @@ function inicioCuerpo($cabecera)
                             <li><a href="/aplicacion/relacion7/index.php">Puntos</a></li>
                         </ul>
                     </li>
+                    <li><a href="/aplicacion/usuarios/index.php">Usuarios</a></li>
                 </ul>
             </nav>
 
