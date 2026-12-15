@@ -1,9 +1,8 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
-define("NUME",25);
-const NUME1=56;
-        
-        
+include_once dirname(__FILE__) . "/../../cabecera.php";
+define("NUME", 25);
+const NUME1 = 56;
+
 //controlador
 //dibuja la plantilla de la vista
 inicioCabecera("APLICACION PRIMER TRIMESTRE");
@@ -19,31 +18,27 @@ function cabecera() {}
 //vista
 function cuerpo()
 {
+	$miArray[3] = 23;
+	$miArray[7] = 1234;
+	$miArray[] = 54;
 
-     $miArray[3]=23;
-     $miArray[7]=1234;
-     $miArray[]=54;
-     
-      $total=0;
+	$total = 0;
 
-      $final=count($miArray);
-      for($i=0;$i<$final;$i++){
-           if (isset($miArray[$i]))
-                $total+=$miArray[$i];
-               else
-                 $final++;
-    }
+	$final = count($miArray);
+	for ($i = 0; $i < $final; $i++) {
+		if (isset($miArray[$i])) {
+			$total += $miArray[$i];
+		} else {
+			$final++;
+		}
+	}
 
-     $miArray["nueva"]=24;
+	$miArray["nueva"] = 24;
 
-
-    $total=0;
-    $total1=0;
-    foreach($miArray as $i=>$valor)
-        {
-            $total+=$miArray[$i];
-            $total1+=$valor;
-        }
+	$total = 0;
+	$total1 = 0;
+	foreach ($miArray as $i => $valor) {
+		$total += $miArray[$i];
+		$total1 += $valor;
+	}
 }
-
-

@@ -1,6 +1,6 @@
 <?php
 
-const MIA=56;
+const MIA = 56;
 
 /**
  * Funcion que devuelve un numero
@@ -11,44 +11,48 @@ const MIA=56;
  */
 function doble(int $num): int|false
 {
-    //$num es menor de 10, consideramos que hay un error
-    if ($num < 10)
-        return false;
+	//$num es menor de 10, consideramos que hay un error
+	if ($num < 10) {
+		return false;
+	}
 
-    return 2 * $num;
+	return 2 * $num;
 }
 
+function variosParametros(
+	int $par1,
+	string $par2 = "",
+	float $par3 = 10.0,
+): int|float {
+	static $cadena = "";
 
-function variosParametros(int $par1, string $par2="", float $par3=10.0):int|float
-{
-    static $cadena="";
+	$cadena .= $par2;
 
-    $cadena.=$par2;
-     
-    if (is_integer($par2))
-        $par2=intval($par2);
-      else 
-        $par2=0;
-    $par2=is_integer($par2)?intval($par2):0;
+	if (is_integer($par2)) {
+		$par2 = intval($par2);
+	} else {
+		$par2 = 0;
+	}
+	$par2 = is_integer($par2) ? intval($par2) : 0;
 
-
-    $par3+=$par1+$par2;
-    return $par3;
+	$par3 += $par1 + $par2;
+	return $par3;
 }
-
 
 function suma(float $a, float $b, float ...$resto): float
 {
-    $res = $a + $b;
-    foreach ($resto as $num)
-        $res += $num;
-    return $res;
+	$res = $a + $b;
+	foreach ($resto as $num) {
+		$res += $num;
+	}
+	return $res;
 }
 
 function suma1(float $a, float $b, float ...$resto): float
 {
-    $res=0;
-    for ($i=0; $i<func_num_args();$i++)
-        $res += func_get_arg($i);
-    return $res;
+	$res = 0;
+	for ($i = 0; $i < func_num_args(); $i++) {
+		$res += func_get_arg($i);
+	}
+	return $res;
 }

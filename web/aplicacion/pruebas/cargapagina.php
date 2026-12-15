@@ -1,28 +1,27 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 //controlador
 $barra = [
-    [
-        "TEXTO" => "inicio",
-        "ENLACE" => "/index.php"
-    ],
-    [
-        "TEXTO" => "pruebas",
-        "ENLACE" => "/aplicacion/pruebas/index.php",
-    ],
-    [
-        "TEXTO" => "index",
-    ]
+	[
+		"TEXTO" => "inicio",
+		"ENLACE" => "/index.php",
+	],
+	[
+		"TEXTO" => "pruebas",
+		"ENLACE" => "/aplicacion/pruebas/index.php",
+	],
+	[
+		"TEXTO" => "index",
+	],
 ];
 //$usuario = getenv("MYSQL_USER");
-
 
 //dibuja la plantilla de la vista
 inicioCabecera("Mi aplicacion");
 cabecera();
 finCabecera();
 inicioCuerpo("cargar pagina", $barra);
-cuerpo();  //llamo a la vista
+cuerpo(); //llamo a la vista
 finCuerpo();
 // **********************************************************
 
@@ -32,13 +31,12 @@ function cabecera() {}
 //vista
 function cuerpo()
 {
-    $id=15;
-?>
+	$id = 15; ?>
     <br><br>
     <h2>primera forma: enlace</h2>
     <a href="<?= "otrapagina.php?id=$id&nombre=vicente" ?>">Enlace a otra pagina</a>
     <br><br>
-<form method="POST"  action="otrapagina.php?id=<?= $id+5?>">
+<form method="POST"  action="otrapagina.php?id=<?= $id + 5 ?>">
         <input type="hidden" name="id" value="<?= $id ?>">
 
         <select name="id">
@@ -58,6 +56,4 @@ function cuerpo()
 
 
 <?php
-
-
 }

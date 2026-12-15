@@ -28,46 +28,49 @@
  */
 abstract class InstrumentoBase
 {
-    private string $descripcion;
-    protected int $edad;
+	private string $descripcion;
+	protected int $edad;
 
-    protected static int $instrumentosCreados = 0;
-    protected int $idInstrumento;
+	protected static int $instrumentosCreados = 0;
+	protected int $idInstrumento;
 
-    public function __construct(string $descripcion, int $edad = 10)
-    {
-        $this->descripcion = $descripcion;
-        $this->edad = $edad;
+	public function __construct(string $descripcion, int $edad = 10)
+	{
+		$this->descripcion = $descripcion;
+		$this->edad = $edad;
 
-        self::$instrumentosCreados++;
-        $this->idInstrumento = self::$instrumentosCreados;
-    }
+		self::$instrumentosCreados++;
+		$this->idInstrumento = self::$instrumentosCreados;
+	}
 
-    public function getDescripcion(): string
-    {
-        return $this->descripcion;
-    }
+	public function getDescripcion(): string
+	{
+		return $this->descripcion;
+	}
 
-    public function setDescripcion(string $descripcion): void
-    {
-        $this->descripcion = $descripcion;
-    }
+	public function setDescripcion(string $descripcion): void
+	{
+		$this->descripcion = $descripcion;
+	}
 
-    public function getEdad(): int
-    {
-        return $this->edad;
-    }
+	public function getEdad(): int
+	{
+		return $this->edad;
+	}
 
-    public function envejecer(): void
-    {
-        $this->edad++;
-    }
+	public function envejecer(): void
+	{
+		$this->edad++;
+	}
 
-    abstract public function sonido(): string;
-    abstract public function afinar(): string;
+	abstract public function sonido(): string;
+	abstract public function afinar(): string;
 
-    public function __toString(): string
-    {
-        return "instrumento con descripción {$this->descripcion}, instancia {$this->idInstrumento} de un total de " . self::$instrumentosCreados . ". Tiene {$this->edad} años. La clase es " . get_class($this);
-    }
+	public function __toString(): string
+	{
+		return "instrumento con descripción {$this->descripcion}, instancia {$this->idInstrumento} de un total de " .
+			self::$instrumentosCreados .
+			". Tiene {$this->edad} años. La clase es " .
+			get_class($this);
+	}
 }

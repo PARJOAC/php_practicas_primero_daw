@@ -8,20 +8,23 @@ $age = 21;
 $output = "Mi primera app, $name, tengo $age años";
 
 // Constante global
-define("LOGO_URL", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/1280px-PHP-logo.svg.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail");
+define(
+	"LOGO_URL",
+	"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/1280px-PHP-logo.svg.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+);
 
 // Constante local
 const NOMBRE = "Pablo";
 
 // Match moderno (equivalente limpio a switch)
 $outputAge = match (true) {
-    $age <= 2 => "Eres un bebé, $name",
-    $age <= 12 => "Eres un niño, $name",
-    $age < 18 => "Eres un adolescente, $name",
-    $age == 18 => "Eres mayor de edad, $name",
-    $age <= 30 => "Tienes menos de 30 años, $name",
-    $age <= 65 => "Eres un adulto mayor, $name",
-    default => "Eres un anciano, $name",
+	$age <= 2 => "Eres un bebé, $name",
+	$age <= 12 => "Eres un niño, $name",
+	$age < 18 => "Eres un adolescente, $name",
+	$age == 18 => "Eres mayor de edad, $name",
+	$age <= 30 => "Tienes menos de 30 años, $name",
+	$age <= 65 => "Eres un adulto mayor, $name",
+	default => "Eres un anciano, $name",
 };
 
 // Array indexado y añadido al final
@@ -30,10 +33,10 @@ $bestLanguage[] = "TypeScript";
 
 // Array asociativo
 $person = [
-    "name" => "Pablo",
-    "age" => 21,
-    "isDev" => true,
-    "languages" => ["PHP", "JavaScript", "TypeScript"],
+	"name" => "Pablo",
+	"age" => 21,
+	"isDev" => true,
+	"languages" => ["PHP", "JavaScript", "TypeScript"],
 ];
 
 /**
@@ -41,21 +44,23 @@ $person = [
  */
 function visualizarArray(array $array): string
 {
-    if (empty($array)) {
-        return "<em>(array vacío)</em>";
-    }
+	if (empty($array)) {
+		return "<em>(array vacío)</em>";
+	}
 
-    // Reindexamos para evitar errores de clave si el array viene de array_diff o filtros
-    $valores = array_values($array);
-    $ultimoIndice = count($valores) - 1;
-    $texto = "";
+	// Reindexamos para evitar errores de clave si el array viene de array_diff o filtros
+	$valores = array_values($array);
+	$ultimoIndice = count($valores) - 1;
+	$texto = "";
 
-    for ($i = 0; $i <= $ultimoIndice; $i++) {
-        $separador = ($i === $ultimoIndice) ? "." : ", ";
-        $texto .= htmlspecialchars((string) $valores[$i], ENT_QUOTES, 'UTF-8') . $separador;
-    }
+	for ($i = 0; $i <= $ultimoIndice; $i++) {
+		$separador = $i === $ultimoIndice ? "." : ", ";
+		$texto .=
+			htmlspecialchars((string) $valores[$i], ENT_QUOTES, "UTF-8") .
+			$separador;
+	}
 
-    return $texto;
+	return $texto;
 }
 
 // --- Pruebas con arrays numéricos ---
@@ -87,7 +92,7 @@ shuffle($mezclado);
 // --- Pruebas con arrays de frutas ---
 $frutas = ["naranja", "sandías", "melones"];
 $eliminado = array_shift($frutas); // Elimina el primero [0]
-array_unshift($frutas, "pera");     // Añade al principio
+array_unshift($frutas, "pera"); // Añade al principio
 array_push($frutas, "manzana", "frambuesa"); // Añade al final
 $ultimoEliminado = array_pop($frutas); // Elimina el último
 
@@ -99,41 +104,44 @@ $actualFinal = current($frutas);
 reset($frutas); // Volver al inicio
 
 $claveFruta = array_search("pera", $frutas);
-$claveEncontrada = $claveFruta !== false ? "Ubicación de '$frutas[$claveFruta]' en el índice: " . $claveFruta : "No encontrada la clave";
+$claveEncontrada =
+	$claveFruta !== false
+		? "Ubicación de '$frutas[$claveFruta]' en el índice: " . $claveFruta
+		: "No encontrada la clave";
 
 $fechaActual = date("d/m/y h:i:s");
-date_default_timezone_set('Europe/Madrid');
+date_default_timezone_set("Europe/Madrid");
 
 $dias = [
-    1 => 'lunes',
-    2 => 'martes',
-    3 => 'miércoles',
-    4 => 'jueves',
-    5 => 'viernes',
-    6 => 'sábado',
-    7 => 'domingo',
+	1 => "lunes",
+	2 => "martes",
+	3 => "miércoles",
+	4 => "jueves",
+	5 => "viernes",
+	6 => "sábado",
+	7 => "domingo",
 ];
 
 $meses = [
-    1  => 'enero',
-    2  => 'febrero',
-    3  => 'marzo',
-    4  => 'abril',
-    5  => 'mayo',
-    6  => 'junio',
-    7  => 'julio',
-    8  => 'agosto',
-    9  => 'septiembre',
-    10 => 'octubre',
-    11 => 'noviembre',
-    12 => 'diciembre',
+	1 => "enero",
+	2 => "febrero",
+	3 => "marzo",
+	4 => "abril",
+	5 => "mayo",
+	6 => "junio",
+	7 => "julio",
+	8 => "agosto",
+	9 => "septiembre",
+	10 => "octubre",
+	11 => "noviembre",
+	12 => "diciembre",
 ];
 
 $ahora = new DateTimeImmutable();
-$diaSemana = $dias[(int) $ahora->format('N')];
-$diaMes = $ahora->format('j');
-$mes = $meses[(int) $ahora->format('n')];
-$anio = $ahora->format('Y');
+$diaSemana = $dias[(int) $ahora->format("N")];
+$diaMes = $ahora->format("j");
+$mes = $meses[(int) $ahora->format("n")];
+$anio = $ahora->format("Y");
 
 $fechaActualLarga = "$diaSemana, $diaMes de $mes de $anio";
 ?>
@@ -143,7 +151,7 @@ $fechaActualLarga = "$diaSemana, $diaMes de $mes de $anio";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($output, ENT_QUOTES, 'UTF-8') ?></title>
+    <title><?= htmlspecialchars($output, ENT_QUOTES, "UTF-8") ?></title>
     <style>
         :root {
             color-scheme: dark;
@@ -300,9 +308,13 @@ $fechaActualLarga = "$diaSemana, $diaMes de $mes de $anio";
             <img src="<?= LOGO_URL ?>" alt="PHP Logo">
             <div>
                 <!-- Forma simplificada del echo -->
-                <h1><?= htmlspecialchars($output, ENT_QUOTES, 'UTF-8') ?></h1>
+                <h1><?= htmlspecialchars($output, ENT_QUOTES, "UTF-8") ?></h1>
                 <p class="subtitle">
-                    Constante <code>NOMBRE</code>: <strong><?= NOMBRE ?></strong> · <?= htmlspecialchars($outputAge, ENT_QUOTES, 'UTF-8') ?>
+                    Constante <code>NOMBRE</code>: <strong><?= NOMBRE ?></strong> · <?= htmlspecialchars(
+	$outputAge,
+	ENT_QUOTES,
+	"UTF-8",
+) ?>
                 </p>
             </div>
         </header>
@@ -312,13 +324,18 @@ $fechaActualLarga = "$diaSemana, $diaMes de $mes de $anio";
             <?php if ($isDev): ?>
                 <p class="badge badge--dev">Modo desarrollador activado</p>
             <?php // Nunca ponerlo separado el elseif
-            elseif (!$isDev): ?>
+            	// Nunca ponerlo separado el elseif
+            	elseif (!$isDev): ?>
                 <p class="badge badge--off">Modo desarrollador desactivado</p>
             <?php endif; ?>
 
             <ul class="tags" style="margin-top: 0.85rem;">
                 <?php foreach ($bestLanguage as $key => $language): ?>
-                    <li id="lang-<?= $key ?>"><?= htmlspecialchars($language, ENT_QUOTES, 'UTF-8') ?></li>
+                    <li id="lang-<?= $key ?>"><?= htmlspecialchars(
+	$language,
+	ENT_QUOTES,
+	"UTF-8",
+) ?></li>
                 <?php endforeach; ?>
             </ul>
         </section>
@@ -326,33 +343,73 @@ $fechaActualLarga = "$diaSemana, $diaMes de $mes de $anio";
         <section class="section">
             <h2>Operaciones con arrays numéricos</h2>
             <ul class="log-list">
-                <li><span>Diferencia ($array1 - $array2)</span><span><?= visualizarArray($diferencias) ?></span></li>
-                <li><span>Unión (array_merge)</span><span><?= visualizarArray($unidos) ?></span></li>
-                <li><span>sort()</span><span><?= visualizarArray($ordenadoAsc) ?></span></li>
-                <li><span>rsort()</span><span><?= visualizarArray($ordenadoDesc) ?></span></li>
-                <li><span>asort()</span><span><?= visualizarArray($ordenadoAsort) ?></span></li>
-                <li><span>ksort()</span><span><?= visualizarArray($ordenadoKsort) ?></span></li>
-                <li><span>shuffle()</span><span><?= visualizarArray($mezclado) ?></span></li>
+                <li><span>Diferencia ($array1 - $array2)</span><span><?= visualizarArray(
+                	$diferencias,
+                ) ?></span></li>
+                <li><span>Unión (array_merge)</span><span><?= visualizarArray(
+                	$unidos,
+                ) ?></span></li>
+                <li><span>sort()</span><span><?= visualizarArray(
+                	$ordenadoAsc,
+                ) ?></span></li>
+                <li><span>rsort()</span><span><?= visualizarArray(
+                	$ordenadoDesc,
+                ) ?></span></li>
+                <li><span>asort()</span><span><?= visualizarArray(
+                	$ordenadoAsort,
+                ) ?></span></li>
+                <li><span>ksort()</span><span><?= visualizarArray(
+                	$ordenadoKsort,
+                ) ?></span></li>
+                <li><span>shuffle()</span><span><?= visualizarArray(
+                	$mezclado,
+                ) ?></span></li>
             </ul>
         </section>
 
         <section class="section">
             <h2>Operaciones con frutas</h2>
             <ul class="log-list">
-                <li><span>Eliminado con array_shift()</span><span><?= htmlspecialchars($eliminado, ENT_QUOTES, 'UTF-8') ?></span></li>
-                <li><span>Eliminado con array_pop()</span><span><?= htmlspecialchars($ultimoEliminado, ENT_QUOTES, 'UTF-8') ?></span></li>
-                <li><span>Estado final de $frutas</span><span><?= visualizarArray($frutas) ?></span></li>
+                <li><span>Eliminado con array_shift()</span><span><?= htmlspecialchars(
+                	$eliminado,
+                	ENT_QUOTES,
+                	"UTF-8",
+                ) ?></span></li>
+                <li><span>Eliminado con array_pop()</span><span><?= htmlspecialchars(
+                	$ultimoEliminado,
+                	ENT_QUOTES,
+                	"UTF-8",
+                ) ?></span></li>
+                <li><span>Estado final de $frutas</span><span><?= visualizarArray(
+                	$frutas,
+                ) ?></span></li>
                 <li><span>Total elementos (count)</span><span><?= $elementosTotales ?></span></li>
-                <li><span>Puntero inicial / final</span><span><?= htmlspecialchars("$actualInicio / $actualFinal", ENT_QUOTES, 'UTF-8') ?></span></li>
-                <li><span>Búsqueda por clave</span><span><?= htmlspecialchars("$claveEncontrada", ENT_QUOTES, 'UTF-8') ?></span></li>
+                <li><span>Puntero inicial / final</span><span><?= htmlspecialchars(
+                	"$actualInicio / $actualFinal",
+                	ENT_QUOTES,
+                	"UTF-8",
+                ) ?></span></li>
+                <li><span>Búsqueda por clave</span><span><?= htmlspecialchars(
+                	"$claveEncontrada",
+                	ENT_QUOTES,
+                	"UTF-8",
+                ) ?></span></li>
             </ul>
         </section>
 
         <section class="section">
             <h2>Fechas</h2>
             <ul class="log-list">
-                <li><span>Fecha actual</span><span><?= htmlspecialchars($fechaActual, ENT_QUOTES, 'UTF-8') ?></span></li>
-                <li><span>Fecha actual larga</span><span><?= htmlspecialchars($fechaActualLarga, ENT_QUOTES, 'UTF-8') ?></span></li>
+                <li><span>Fecha actual</span><span><?= htmlspecialchars(
+                	$fechaActual,
+                	ENT_QUOTES,
+                	"UTF-8",
+                ) ?></span></li>
+                <li><span>Fecha actual larga</span><span><?= htmlspecialchars(
+                	$fechaActualLarga,
+                	ENT_QUOTES,
+                	"UTF-8",
+                ) ?></span></li>
             </ul>
         </section>
     </main>

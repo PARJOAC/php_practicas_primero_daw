@@ -1,5 +1,5 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 //controlador
 
 //dibuja la plantilla de la vista
@@ -14,19 +14,17 @@ finCuerpo();
 //vista
 function cabecera()
 {
-?>
+	?>
     <!-- esto va en el head -->
 <?php
-
 }
 //vista
 function cuerpo()
 {
-?>
+	?>
     <br>
 
-<?php
-    echo doble(22);
+<?php echo doble(22);
 }
 
 /**
@@ -37,7 +35,9 @@ function cuerpo()
  */
 function doble(int $num): int|false
 {
-    if ($num < 10) return false;
+	if ($num < 10) {
+		return false;
+	}
 
-    return 2 * $num;
+	return 2 * $num;
 }

@@ -1,12 +1,12 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 // controlador
 $persona1 = Persona::registrarPersona(
-    "Pablo Arjonilla", 
-    "26/01/2005", 
-    "Calle APblo Iglesias 26", 
-    "Mollina", 
-    EstadoCivil::casado
+	"Pablo Arjonilla",
+	"26/01/2005",
+	"Calle APblo Iglesias 26",
+	"Mollina",
+	EstadoCivil::casado,
 );
 
 // dibuja la plantilla de la vista
@@ -21,7 +21,7 @@ finCuerpo();
 // vista
 function cabecera()
 {
-?>
+	?>
     <!-- esto va en el head -->
 <?php
 }
@@ -29,10 +29,10 @@ function cabecera()
 // vista
 function cuerpo($persona1)
 {
-?>
+	?>
     <br>
 <?php
-    echo $persona1 . "<br>";
-    echo "Estado (Descripción): " . $persona1->getEstado()->descripcion() . "<br>";
-    echo "Estado (Valor): " . $persona1->getEstado()->valor() . "<br>";
+echo $persona1 . "<br>";
+echo "Estado (Descripción): " . $persona1->getEstado()->descripcion() . "<br>";
+echo "Estado (Valor): " . $persona1->getEstado()->valor() . "<br>";
 }

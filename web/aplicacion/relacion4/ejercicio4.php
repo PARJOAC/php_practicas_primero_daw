@@ -1,7 +1,10 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 // controlador corregido usando el método estático
-$flautaDulce = Flauta::CrearDesdeArray(['material' => 'plástico para clase', 'edad' => 2]);
+$flautaDulce = Flauta::CrearDesdeArray([
+	"material" => "plástico para clase",
+	"edad" => 2,
+]);
 $flautaClonada = clone $flautaDulce;
 
 // dibuja la plantilla de la vista
@@ -16,7 +19,7 @@ finCuerpo();
 // vista
 function cabecera()
 {
-?>
+	?>
     <!-- esto va en el head -->
 <?php
 }
@@ -24,9 +27,9 @@ function cabecera()
 // vista
 function cuerpo($flautaDulce, $flautaClonada)
 {
-?>
+	?>
     <br>
 <?php
-    echo "Original: " . $flautaDulce . "<br>";
-    echo "Clonada: " . $flautaClonada . "<br>";
+echo "Original: " . $flautaDulce . "<br>";
+echo "Clonada: " . $flautaClonada . "<br>";
 }

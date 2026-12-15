@@ -9,113 +9,113 @@
  */
 enum EstadoCivil: int
 {
-    case soltero = 10;
-    case casado = 20;
-    case pareja = 30;
-    case viudo = 40;
+	case soltero = 10;
+	case casado = 20;
+	case pareja = 30;
+	case viudo = 40;
 
-    public function descripcion(): string
-    {
-        return $this->name;
-    }
+	public function descripcion(): string
+	{
+		return $this->name;
+	}
 
-    public function valor(): int
-    {
-        return $this->value;
-    }
+	public function valor(): int
+	{
+		return $this->value;
+	}
 
-    public static function casos(): array
-    {
-        return self::cases();
-    }
+	public static function casos(): array
+	{
+		return self::cases();
+	}
 }
 
 class Persona
 {
-    private string $nombre;
-    private string $fecha_nacimiento;
-    private string $domicilio;
-    private string $localidad;
-    private EstadoCivil $estado;
+	private string $nombre;
+	private string $fecha_nacimiento;
+	private string $domicilio;
+	private string $localidad;
+	private EstadoCivil $estado;
 
-    private function __construct()
-    {
-        $this->nombre = "prueba";
-        $this->fecha_nacimiento = "01/01/2000";
-        $this->domicilio = "carrera 12";
-        $this->localidad = "antequera";
-        $this->estado = EstadoCivil::soltero;
-    }
+	private function __construct()
+	{
+		$this->nombre = "prueba";
+		$this->fecha_nacimiento = "01/01/2000";
+		$this->domicilio = "carrera 12";
+		$this->localidad = "antequera";
+		$this->estado = EstadoCivil::soltero;
+	}
 
-    public static function registrarPersona(
-        string $nombre, 
-        string $fecha_nacimiento, 
-        string $domicilio, 
-        string $localidad, 
-        EstadoCivil $estado
-    ): self {
-        $persona = new self();
-        $persona->nombre = $nombre;
-        $persona->fecha_nacimiento = $fecha_nacimiento;
-        $persona->domicilio = $domicilio;
-        $persona->localidad = $localidad;
-        $persona->estado = $estado;
-        
-        return $persona;
-    }
+	public static function registrarPersona(
+		string $nombre,
+		string $fecha_nacimiento,
+		string $domicilio,
+		string $localidad,
+		EstadoCivil $estado,
+	): self {
+		$persona = new self();
+		$persona->nombre = $nombre;
+		$persona->fecha_nacimiento = $fecha_nacimiento;
+		$persona->domicilio = $domicilio;
+		$persona->localidad = $localidad;
+		$persona->estado = $estado;
 
-    public function getNombre(): string
-    {
-        return $this->nombre;
-    }
+		return $persona;
+	}
 
-    public function setNombre(string $nombre): void
-    {
-        $this->nombre = $nombre;
-    }
+	public function getNombre(): string
+	{
+		return $this->nombre;
+	}
 
-    public function getFechaNacimiento(): string
-    {
-        return $this->fecha_nacimiento;
-    }
+	public function setNombre(string $nombre): void
+	{
+		$this->nombre = $nombre;
+	}
 
-    public function setFechaNacimiento(string $fecha_nacimiento): void
-    {
-        $this->fecha_nacimiento = $fecha_nacimiento;
-    }
+	public function getFechaNacimiento(): string
+	{
+		return $this->fecha_nacimiento;
+	}
 
-    public function getDomicilio(): string
-    {
-        return $this->domicilio;
-    }
+	public function setFechaNacimiento(string $fecha_nacimiento): void
+	{
+		$this->fecha_nacimiento = $fecha_nacimiento;
+	}
 
-    public function setDomicilio(string $domicilio): void
-    {
-        $this->domicilio = $domicilio;
-    }
+	public function getDomicilio(): string
+	{
+		return $this->domicilio;
+	}
 
-    public function getLocalidad(): string
-    {
-        return $this->localidad;
-    }
+	public function setDomicilio(string $domicilio): void
+	{
+		$this->domicilio = $domicilio;
+	}
 
-    public function setLocalidad(string $localidad): void
-    {
-        $this->localidad = $localidad;
-    }
+	public function getLocalidad(): string
+	{
+		return $this->localidad;
+	}
 
-    public function getEstado(): EstadoCivil
-    {
-        return $this->estado;
-    }
+	public function setLocalidad(string $localidad): void
+	{
+		$this->localidad = $localidad;
+	}
 
-    public function setEstado(EstadoCivil $estado): void
-    {
-        $this->estado = $estado;
-    }
+	public function getEstado(): EstadoCivil
+	{
+		return $this->estado;
+	}
 
-    public function __toString(): string
-    {
-        return "{$this->nombre} es una persona {$this->estado->descripcion()} nacida en {$this->fecha_nacimiento} y que vive en {$this->localidad}";
-    }
+	public function setEstado(EstadoCivil $estado): void
+	{
+		$this->estado = $estado;
+	}
+
+	public function __toString(): string
+	{
+		return "{$this->nombre} es una persona {$this->estado->descripcion()} nacida en {$this->fecha_nacimiento} y que vive en {$this->localidad}";
+	}
 }

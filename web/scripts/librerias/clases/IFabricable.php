@@ -6,7 +6,8 @@
  * - metodoReciclado: Devuelve el método de reciclado que se debe aplicar al elemento según
  * su fabricación.
  */
-interface IFabricable {
-    public function metodoFabricacion($pasos);
-    public function metodoReciclado();
+interface IFabricable
+{
+	public function metodoFabricacion($pasos);
+	public function metodoReciclado();
 }

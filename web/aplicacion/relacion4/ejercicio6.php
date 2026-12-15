@@ -1,5 +1,5 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 // controlador
 $fibonacciIterator = new SerieFibonacci(10);
 
@@ -15,7 +15,7 @@ finCuerpo();
 // vista
 function cabecera()
 {
-?>
+	?>
     <!-- esto va en el head -->
 <?php
 }
@@ -23,18 +23,15 @@ function cabecera()
 // vista
 function cuerpo($fibonacciIterator)
 {
-?>
+	?>
     <br>
     <strong>Usando un Iterator:</strong><br>
-<?php
-    foreach ($fibonacciIterator as $clave => $valor) {
-        echo "F($clave) = $valor &nbsp;|&nbsp; ";
-    }
-?>
+<?php foreach ($fibonacciIterator as $clave => $valor) {
+	echo "F($clave) = $valor &nbsp;|&nbsp; ";
+} ?>
     <br><br>
     <strong>Usando un Generador estático:</strong><br>
-<?php
-    foreach (SerieFibonacci::fFibonacci(10) as $valor) {
-        echo "$valor &nbsp;";
-    }
+<?php foreach (SerieFibonacci::fFibonacci(10) as $valor) {
+	echo "$valor &nbsp;";
+}
 }

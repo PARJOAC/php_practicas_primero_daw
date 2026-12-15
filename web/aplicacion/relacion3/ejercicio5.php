@@ -1,13 +1,13 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 //controlador
-include_once("./funciones/rel3Funciones.php");
+include_once "./funciones/rel3Funciones.php";
 // Definición del enumerado para tipar las operaciones matemáticas permitidas
 enum TipoOperacion: string
 {
-    case SUMA = 'SUMA';
-    case RESTA = 'RESTA';
-    case MULTIPLICACION = 'MULTIPLICACION';
+	case SUMA = "SUMA";
+	case RESTA = "RESTA";
+	case MULTIPLICACION = "MULTIPLICACION";
 }
 //dibuja la plantilla de la vista
 inicioCabecera("FUNCIONES - EJERCICIO 5");
@@ -21,19 +21,17 @@ finCuerpo();
 //vista
 function cabecera()
 {
-?>
+	?>
     <!-- esto va en el head -->
 <?php
-
 }
 //vista
 function cuerpo()
 {
-?>
+	?>
     <br>
 
-    <?php
-    /**
+    <?php /**
      * 5.- Se tienen las funciones suma, resta y multiplicacion que reciben cada una dos parámetros
      * numéricos (entero) y que devuelven el resultado de la operación que indica su nombre sobre los
      * parámetros.
@@ -42,23 +40,17 @@ function cuerpo()
      * encargará de devolver el resultado de ejecutar la “cadena” con los operandos usando una variablefunción para llamar a la operación. Hay que comprobar indicando una operación correcta (devuelve
      * false si la operación no es válida)
      */
-    ?>
+	?>
 
     <h2>MULTIPLICACION</h2>
-    <?php
-    // Llama a la función principal para calcular y mostrar la multiplicación
-    echo hacerOperacion(TipoOperacion::MULTIPLICACION, 2, 6) . "<br>";
-    ?>
+    <?php // Llama a la función principal para calcular y mostrar la multiplicación
+    echo hacerOperacion(TipoOperacion::MULTIPLICACION, 2, 6) . "<br>"; ?>
 
     <h2>RESTA</h2>
-    <?php
-    // Llama a la función principal para calcular y mostrar la resta
-    echo hacerOperacion(TipoOperacion::RESTA, 5, 1) . "<br>";
-    ?>
+    <?php // Llama a la función principal para calcular y mostrar la resta
+    echo hacerOperacion(TipoOperacion::RESTA, 5, 1) . "<br>"; ?>
 
     <h2>SUMA</h2>
-<?php
-    // Llama a la función principal para calcular y mostrar la suma
-    echo hacerOperacion(TipoOperacion::SUMA, 6, 4) . "<br>";
+<?php // Llama a la función principal para calcular y mostrar la suma
+echo hacerOperacion(TipoOperacion::SUMA, 6, 4) . "<br>";
 }
-

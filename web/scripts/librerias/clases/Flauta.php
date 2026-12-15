@@ -14,25 +14,25 @@
  */
 final class Flauta extends InstrumentoViento
 {
-    private function __construct(string $material = "madera", int $edad = 15)
-    {
-        parent::__construct($material, $edad);
-    }
+	private function __construct(string $material = "madera", int $edad = 15)
+	{
+		parent::__construct($material, $edad);
+	}
 
-    public static function CrearDesdeArray(array $datos): self
-    {
-        $material = $datos['material'] ?? 'madera';
-        $edad = $datos['edad'] ?? 15;
+	public static function CrearDesdeArray(array $datos): self
+	{
+		$material = $datos["material"] ?? "madera";
+		$edad = $datos["edad"] ?? 15;
 
-        return new self($material, $edad);
-    }
+		return new self($material, $edad);
+	}
 
-    public function __clone()
-    {
-        $this->edad = 0;
+	public function __clone()
+	{
+		$this->edad = 0;
 
-        self::$instrumentosCreados++;
+		self::$instrumentosCreados++;
 
-        $this->idInstrumento = self::$instrumentosCreados;
-    }
+		$this->idInstrumento = self::$instrumentosCreados;
+	}
 }

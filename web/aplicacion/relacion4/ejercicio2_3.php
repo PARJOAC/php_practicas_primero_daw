@@ -1,5 +1,5 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 // controlador
 $instrumentoViento = new InstrumentoViento("metal", 12);
 
@@ -15,7 +15,7 @@ finCuerpo();
 // vista
 function cabecera()
 {
-?>
+	?>
     <!-- esto va en el head -->
 <?php
 }
@@ -23,12 +23,14 @@ function cabecera()
 // vista
 function cuerpo($instrumentoViento)
 {
-?>
+	?>
     <br>
 <?php
-    echo $instrumentoViento . "<br>";
-    echo "Sonido: " . $instrumentoViento->sonido() . "<br>";
-    echo "Afinar: " . $instrumentoViento->afinar() . "<br>";
-    echo "Fabricación: " . $instrumentoViento->metodoFabricacion("Corte y soldadura") . "<br>";
-    echo "Reciclado: " . $instrumentoViento->metodoReciclado() . "<br>";
+echo $instrumentoViento . "<br>";
+echo "Sonido: " . $instrumentoViento->sonido() . "<br>";
+echo "Afinar: " . $instrumentoViento->afinar() . "<br>";
+echo "Fabricación: " .
+	$instrumentoViento->metodoFabricacion("Corte y soldadura") .
+	"<br>";
+echo "Reciclado: " . $instrumentoViento->metodoReciclado() . "<br>";
 }

@@ -1,45 +1,41 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 //controlador
 $barra = [
-    [
-        "TEXTO" => "inicio",
-        "ENLACE" => "/index.php"
-    ],
-    [
-        "TEXTO" => "pruebas",
-        "ENLACE" => "/aplicacion/pruebas/index.php",
-    ],
-    [
-        "TEXTO" => "index",
-    ]
+	[
+		"TEXTO" => "inicio",
+		"ENLACE" => "/index.php",
+	],
+	[
+		"TEXTO" => "pruebas",
+		"ENLACE" => "/aplicacion/pruebas/index.php",
+	],
+	[
+		"TEXTO" => "index",
+	],
 ];
 
-$id=0;
-if (isset($_REQUEST["id"]))
-    {
-        $id=intval($_REQUEST["id"]);
-
-    }
+$id = 0;
+if (isset($_REQUEST["id"])) {
+	$id = intval($_REQUEST["id"]);
+}
 //compruebo que el id es correcto
 
-$datos["id"]=$id;
+$datos["id"] = $id;
 
-$nombre="";
-if (isset($_GET["nombre"]))
-    {
-        $nombre=mb_trim($_GET["nombre"]);
-    }
+$nombre = "";
+if (isset($_GET["nombre"])) {
+	$nombre = mb_trim($_GET["nombre"]);
+}
 //valido nombre
-$datos["nombre"]=$nombre;
-
+$datos["nombre"] = $nombre;
 
 //dibuja la plantilla de la vista
 inicioCabecera("Mi aplicacion");
 cabecera();
 finCabecera();
 inicioCuerpo("otra pagina", $barra);
-cuerpo($datos);  //llamo a la vista
+cuerpo($datos); //llamo a la vista
 finCuerpo();
 // **********************************************************
 
@@ -49,13 +45,11 @@ function cabecera() {}
 //vista
 function cuerpo(array $datos)
 {
-?>
+	?>
     <br><br>
     Esta es la pagina cargada
     <br><br>
-<?php
-    //llllll
+<?php //llllll
 
-    echo "se ha recibido un id {$datos["id"]} y nombre {$datos["nombre"]}";
-
+echo "se ha recibido un id {$datos["id"]} y nombre {$datos["nombre"]}";
 }

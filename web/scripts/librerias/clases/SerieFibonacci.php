@@ -19,55 +19,57 @@
  */
 class SerieFibonacci implements Iterator
 {
-    private int $_limite;
-    private int $_claveActual;
+	private int $_limite;
+	private int $_claveActual;
 
-    public function __construct(int $limite)
-    {
-        $this->_limite = $limite;
-        $this->_claveActual = 0;
-    }
+	public function __construct(int $limite)
+	{
+		$this->_limite = $limite;
+		$this->_claveActual = 0;
+	}
 
-    public function current(): int
-    {
-        $sqrt5 = sqrt(5);
-        $phi1 = (1 + $sqrt5) / 2;
-        $phi2 = (1 - $sqrt5) / 2;
+	public function current(): int
+	{
+		$sqrt5 = sqrt(5);
+		$phi1 = (1 + $sqrt5) / 2;
+		$phi2 = (1 - $sqrt5) / 2;
 
-        $valor = (1 / $sqrt5) * (pow($phi1, $this->_claveActual) - pow($phi2, $this->_claveActual));
-        
-        return (int) round($valor);
-    }
+		$valor =
+			(1 / $sqrt5) *
+			(pow($phi1, $this->_claveActual) - pow($phi2, $this->_claveActual));
 
-    public function key(): int
-    {
-        return $this->_claveActual;
-    }
+		return (int) round($valor);
+	}
 
-    public function next(): void
-    {
-        $this->_claveActual++;
-    }
+	public function key(): int
+	{
+		return $this->_claveActual;
+	}
 
-    public function rewind(): void
-    {
-        $this->_claveActual = 0;
-    }
+	public function next(): void
+	{
+		$this->_claveActual++;
+	}
 
-    public function valid(): bool
-    {
-        return $this->_claveActual <= $this->_limite;
-    }
+	public function rewind(): void
+	{
+		$this->_claveActual = 0;
+	}
 
-    public static function fFibonacci(int $ultimo)
-    {
-        $sqrt5 = sqrt(5);
-        $phi1 = (1 + $sqrt5) / 2;
-        $phi2 = (1 - $sqrt5) / 2;
+	public function valid(): bool
+	{
+		return $this->_claveActual <= $this->_limite;
+	}
 
-        for ($i = 0; $i <= $ultimo; $i++) {
-            $valor = (1 / $sqrt5) * (pow($phi1, $i) - pow($phi2, $i));
-            yield (int) round($valor);
-        }
-    }
+	public static function fFibonacci(int $ultimo)
+	{
+		$sqrt5 = sqrt(5);
+		$phi1 = (1 + $sqrt5) / 2;
+		$phi2 = (1 - $sqrt5) / 2;
+
+		for ($i = 0; $i <= $ultimo; $i++) {
+			$valor = (1 / $sqrt5) * (pow($phi1, $i) - pow($phi2, $i));
+			yield (int) round($valor);
+		}
+	}
 }

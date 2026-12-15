@@ -1,7 +1,7 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 //controlador
-include_once("./funciones/rel3Funciones.php");
+include_once "./funciones/rel3Funciones.php";
 $numero1 = 6;
 $numero2 = 4;
 $numero3 = 6;
@@ -18,20 +18,17 @@ finCuerpo();
 //vista
 function cabecera()
 {
-?>
+	?>
     <!-- esto va en el head -->
 <?php
-
 }
 //vista
 function cuerpo()
 {
-    global $numero1, $numero2, $numero3, $numero4;
-?>
+	global $numero1, $numero2, $numero3, $numero4; ?>
     <br>
 
-    <?php
-    /**
+    <?php /**
      * 3.- Función operaciones(). Esta función recibe al menos tres parámetros. El primero (entero) es el
      * tipo de operación. Los demás son valores numéricos (los operandos). El tipo de operación puede ser
      *      - 1, suma todos los operandos
@@ -40,20 +37,13 @@ function cuerpo()
      * En cualquier otro caso se suman los operandos que ocupan las posiciones pares y se restan
      * los de las posiciones impares (el primer operando es 1).
      */
-
-    ?>
+	?>
     <h3>Suma</h1>
-        <?php
-        echo operaciones(1, $numero1, $numero2);
-        ?>
+        <?php echo operaciones(1, $numero1, $numero2); ?>
 
         <h3>Resta</h3>
-        <?php
-        echo operaciones(2, $numero1, $numero2, $numero3);
-        ?>
+        <?php echo operaciones(2, $numero1, $numero2, $numero3); ?>
 
         <h3>Multiplicación</h3>
-    <?php
-    echo operaciones(3, $numero1, $numero2, $numero3, $numero4);
+    <?php echo operaciones(3, $numero1, $numero2, $numero3, $numero4);
 }
-

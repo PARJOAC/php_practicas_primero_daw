@@ -1,6 +1,5 @@
 <?php
 
-
 /**
  * Esta función comprueba que $var contiene un entero cuyo valor está entre $min y $max.
  *
@@ -10,20 +9,22 @@
  * @param integer $defecto Valor a asignar $var en caso de que falle la validacion
  * @return boolean Devuelve true y es correcto, false en caso contrario
  */
-function validaEntero(int &$var, int $min, int $max, int $defecto): bool 
+function validaEntero(int &$var, int $min, int $max, int $defecto): bool
 {
-    $opciones = ["options" => [
-                                "min_range" => $min, 
-                                "max_range" => $max
-                            ]
-                ];
+	$opciones = [
+		"options" => [
+			"min_range" => $min,
+			"max_range" => $max,
+		],
+	];
 
-    if (filter_var($var, FILTER_VALIDATE_INT, $opciones)!==false) 
-            return true;
-    
-    $var = $defecto;
-    
-    return false;
+	if (filter_var($var, FILTER_VALIDATE_INT, $opciones) !== false) {
+		return true;
+	}
+
+	$var = $defecto;
+
+	return false;
 }
 
 /**
@@ -37,19 +38,21 @@ function validaEntero(int &$var, int $min, int $max, int $defecto): bool
  * @return boolean Devuelve true si el número está dentro del rango
  * . False en caso contrario
  */
-function validaReal(float &$var, float $min, float $max, float $defecto): bool 
+function validaReal(float &$var, float $min, float $max, float $defecto): bool
 {
-    $opciones = ["options" => [
-                                "min_range" => $min, 
-                                "max_range" => $max
-                            ]
-                ];
+	$opciones = [
+		"options" => [
+			"min_range" => $min,
+			"max_range" => $max,
+		],
+	];
 
-    if (filter_var($var, FILTER_VALIDATE_FLOAT) !== false ) 
-        return true;
+	if (filter_var($var, FILTER_VALIDATE_FLOAT) !== false) {
+		return true;
+	}
 
-    $var = $defecto;
-    return false;
+	$var = $defecto;
+	return false;
 }
 
 /**
@@ -59,13 +62,14 @@ function validaReal(float &$var, float $min, float $max, float $defecto): bool
  * @param string $defecto Valor a asignar en caso de que no sea valido
  * @return boolean  Devuelve true si es correcto el correo. False en caso contrario
  */
-function validaEmail(string &$var, string $defecto): bool 
+function validaEmail(string &$var, string $defecto): bool
 {
-     if (filter_var($var, FILTER_VALIDATE_EMAIL)) 
-        return true;
-    
-    $var = $defecto;
-    return false;
+	if (filter_var($var, FILTER_VALIDATE_EMAIL)) {
+		return true;
+	}
+
+	$var = $defecto;
+	return false;
 }
 
 /**
@@ -77,27 +81,24 @@ function validaEmail(string &$var, string $defecto): bool
  */
 function validaFecha(string &$var, string $defecto): bool
 {
-    $patron = '/^([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})$/';
+	$patron = '/^([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})$/';
 
-    
-    if (preg_match($patron, $var, $arrayCoincidencias)) {
-        $dia = (int)$arrayCoincidencias[1];
-        $mes = (int)$arrayCoincidencias[2];
-        $año = (int)$arrayCoincidencias[3];
+	if (preg_match($patron, $var, $arrayCoincidencias)) {
+		$dia = (int) $arrayCoincidencias[1];
+		$mes = (int) $arrayCoincidencias[2];
+		$año = (int) $arrayCoincidencias[3];
 
-        
-        // Validar rangos
-        if (checkdate($mes,$dia,$año)) {
+		// Validar rangos
+		if (checkdate($mes, $dia, $año)) {
+			// Saneamiento
+			$var = sprintf("%02d/%02d/%02d", $dia, $mes, $año);
+			return true;
+		}
+	}
 
-            // Saneamiento
-            $var = sprintf('%02d/%02d/%02d', $dia, $mes, $año);
-            return true;
-        }
-    }
-
-    // Si no es válida, asignar valor por defecto
-    $var = $defecto;
-    return false;
+	// Si no es válida, asignar valor por defecto
+	$var = $defecto;
+	return false;
 }
 
 /**
@@ -109,81 +110,83 @@ function validaFecha(string &$var, string $defecto): bool
  */
 function validaHora(string &$var, string $defecto): bool
 {
-    $patron = '/^([0-9]{1,2}):([0-9]{1,2}):([0-9]{1,2})$/';
-    
-    if (preg_match($patron, $var, $arrayCoincidencias)) 
-        {
-            $hora = (int)$arrayCoincidencias[1];
-            $minutos = (int)$arrayCoincidencias[2];
-            $segundos = (int)$arrayCoincidencias[3];
+	$patron = '/^([0-9]{1,2}):([0-9]{1,2}):([0-9]{1,2})$/';
 
-            // Validar rangos
-            if ($hora >= 0 && $hora <= 23 &&
-                $minutos >= 0 && $minutos <= 59 &&
-                $segundos >= 0 && $segundos <= 59) 
-                {
+	if (preg_match($patron, $var, $arrayCoincidencias)) {
+		$hora = (int) $arrayCoincidencias[1];
+		$minutos = (int) $arrayCoincidencias[2];
+		$segundos = (int) $arrayCoincidencias[3];
 
-                    // Saneamiento
-                    $var=mb_substr("0000$hora",-2).":".
-                        mb_substr("0000$minutos",-2).":".
-                        mb_substr("0000$segundos",-2);
-                    return true;
-                }
-        }
-    // Si no es válida, asignar valor por defecto
-    $var = $defecto;
-    return false;
+		// Validar rangos
+		if (
+			$hora >= 0 &&
+			$hora <= 23 &&
+			$minutos >= 0 &&
+			$minutos <= 59 &&
+			$segundos >= 0 &&
+			$segundos <= 59
+		) {
+			// Saneamiento
+			$var =
+				mb_substr("0000$hora", -2) .
+				":" .
+				mb_substr("0000$minutos", -2) .
+				":" .
+				mb_substr("0000$segundos", -2);
+			return true;
+		}
+	}
+	// Si no es válida, asignar valor por defecto
+	$var = $defecto;
+	return false;
 }
-
 
 /**
  * Función que comprueba si una cadena tiene una longitud
- * inferior a una dada 
+ * inferior a una dada
  *
  * @param string $var Cadena a comprobar
  * @param integer $longitud  Longitud máxima
  * @param string $defecto Valor a asignar si no es correcta
  * @return boolean Devuelve true en caso de ser válida. False en caso contrario
  */
-function validaCadena(string &$var, int $longitud, string $defecto):bool
+function validaCadena(string &$var, int $longitud, string $defecto): bool
 {
-    
-    if(mb_strlen($var)<=$longitud)
-        {
-            return true;
-        } 
+	if (mb_strlen($var) <= $longitud) {
+		return true;
+	}
 
-    $var = $defecto;
-    return false;
+	$var = $defecto;
+	return false;
 }
 
 /**
  * Función que comprueba si una cadena cumple una expresión regular
  *
- * @param string $var   Cadena a comprobar 
+ * @param string $var   Cadena a comprobar
  * @param string $expresion  Expresión regular
  * @param string $defecto Valor a asignar en caso de que no sea válida
  * @return boolean   Devuelve true si es válida. False en caso contrario
  */
-function validaExpresion(string &$var, string $expresion, string $defecto): bool{
-    $opciones=[
-        "options"=>[
-            "regexp"=>$expresion
-        ]
-    ];
+function validaExpresion(string &$var, string $expresion, string $defecto): bool
+{
+	$opciones = [
+		"options" => [
+			"regexp" => $expresion,
+		],
+	];
 
-    if (filter_var($var, FILTER_VALIDATE_REGEXP, $opciones)) 
-        {
-            return true;
-        }
+	if (filter_var($var, FILTER_VALIDATE_REGEXP, $opciones)) {
+		return true;
+	}
 
-    $var = $defecto;
-    return false;
+	$var = $defecto;
+	return false;
 }
 
 /**
  * Función que comprueba si un valor está en un rango. Si tipo es
- * es 1, comprueba que esté entre los valores. Si tipo es 2 comprueba que esté 
+ * es 1, comprueba que esté entre los valores. Si tipo es 2 comprueba que esté
  * entre las claves
  *
  * @param mixed $var Valor a comprobar
@@ -193,16 +196,14 @@ function validaExpresion(string &$var, string $expresion, string $defecto): bool
  */
 function validaRango(mixed $var, array $posibles, int $tipo = 1): bool
 {
-    if ($tipo === 1) 
-        {
-            // Comprobar si $var está entre los valores del array
-            return in_array($var, $posibles, true);
-        } 
-    if ($tipo === 2)
-        {
-            // Comprobar si $var está entre las claves del array
-            return array_key_exists($var, $posibles);
-        }
+	if ($tipo === 1) {
+		// Comprobar si $var está entre los valores del array
+		return in_array($var, $posibles, true);
+	}
+	if ($tipo === 2) {
+		// Comprobar si $var está entre las claves del array
+		return array_key_exists($var, $posibles);
+	}
 
-    return false;
+	return false;
 }

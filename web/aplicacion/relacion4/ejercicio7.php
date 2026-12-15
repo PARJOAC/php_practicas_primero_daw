@@ -1,5 +1,5 @@
 <?php
-include_once(dirname(__FILE__) . "/../../cabecera.php");
+include_once dirname(__FILE__) . "/../../cabecera.php";
 // controlador
 $objeto = new ClaseMisPropiedades();
 $objeto->propPublica = "pública";
@@ -18,7 +18,7 @@ finCuerpo();
 // vista
 function cabecera()
 {
-?>
+	?>
     <!-- esto va en el head -->
 <?php
 }
@@ -26,16 +26,14 @@ function cabecera()
 // vista
 function cuerpo($objeto)
 {
-?>
+	?>
     <br>
     <?php echo "La propiedad 1 vale: " . $objeto->propiedad1 . "<br><br>"; ?>
     <strong>Recorrido iterador (con prefijo 'oi_'):</strong><br>
     <ul>
-<?php
-    foreach ($objeto as $clave => $valor) {
-        echo "<li><strong>$clave</strong> => $valor</li>";
-    }
-?>
+<?php foreach ($objeto as $clave => $valor) {
+	echo "<li><strong>$clave</strong> => $valor</li>";
+} ?>
     </ul>
 <?php
 }
