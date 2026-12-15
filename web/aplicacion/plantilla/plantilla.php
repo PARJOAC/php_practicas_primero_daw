@@ -231,17 +231,7 @@ function inicioCuerpo($cabecera)
                             <li><a href="/aplicacion/relacion7/index.php">Puntos</a></li>
                         </ul>
                     </li>
-<<<<<<< HEAD
                     <li><a href="/aplicacion/usuarios/index.php">Usuarios</a></li>
-=======
-
-                    <li>
-                        <a href="#">Relación 9 ▾</a>
-                        <ul>
-                            <li><a href="/aplicacion/usuarios/index.php">Usuarios</a></li>
-                        </ul>
-                    </li>
->>>>>>> 738217c52180dec1a8cb9a44b826e32638d52e20
                 </ul>
             </nav>
 

@@ -4,7 +4,7 @@ include_once(dirname(__FILE__) . '/funciones.php');
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nick = trim((string) ($_POST['nick'] ?? ''));
+    $nick = trim_mb((string) ($_POST['nick'] ?? ''));
     $contrasenia = (string) ($_POST['contrasenia'] ?? '');
     $acl = acl_aplicacion();
     if ($acl->esValido($nick, $contrasenia)) {
